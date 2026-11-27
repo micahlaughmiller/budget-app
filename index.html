@@ -3729,10 +3729,11 @@ async function flushWrites(){
   }
   store.dirty = false;
   if (!failed) {
-  const label = store.mode === "supabase" ? "saved to your account"
+    const label = store.mode === "supabase" ? "saved to your account"
               : store.mode === "db" ? "saved"
               : "saved locally";
-  setSave("ok", label);
+    setSave("ok", label);
+  }
 }
 
 function reportWriteFailure(e){
