@@ -3728,7 +3728,11 @@ async function flushWrites(){
     store.draining = false;
   }
   store.dirty = false;
-  if (!failed) setSave("ok", store.mode === "db" ? "saved" : "saved locally");
+  if (!failed) {
+  const label = store.mode === "supabase" ? "saved to your account"
+              : store.mode === "db" ? "saved"
+              : "saved locally";
+  setSave("ok", label);
 }
 
 function reportWriteFailure(e){
