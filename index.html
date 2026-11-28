@@ -4258,7 +4258,7 @@ function cellInput(item, field, kind, onCommit, attrs){
     i.value = item[field] ? fromCents(cur()) : "";
     i.placeholder = "0.00";
     // At rest the cell shows the total; opening it hands back the formula that made it.
-    const rest = i.value;
+    //const rest = i.value;
     const held = exprFor(i.id, cur());
     if (held){
       c.classList.add("hasexpr");
@@ -4278,8 +4278,9 @@ function cellInput(item, field, kind, onCommit, attrs){
     // committer see a changed value and save the total over the formula.
     restoreAtRest = () => {
       if (i.value === last && exprFor(i.id, cur())){
-        i.value = rest;
-        last = rest;
+        const shown = item[field] ? fromCents(cur()) : "";
+        i.value = shown;
+        last = shown;
       }
     };
   } else if (kind === "date"){
@@ -4301,16 +4302,15 @@ function cellInput(item, field, kind, onCommit, attrs){
   // way out of a cell, and an unguarded handler would commit twice per edit.
   last = i.value;
   const commit = () => {
-    if (i.value === last) return;
-    const typed = i.value;
+  if (i.value === last) return;
+  const typed = i.value;
     last = typed;
-    // Save the formula FIRST. The handler below usually repaints the whole grid, and
-    // the new cell can only show its formula (and corner mark) if it is already stored.
     if (kind === "money"){
       const cents = toCents(typed);
       setExpr(i.id, typed, a.signed ? cents : Math.abs(cents));
     }
     onCommit(typed, i);
+    last = i.value;   // the handler may rewrite the box (e.g. "=1+2+3" -> "6.00"); don't treat that as a new edit
   };
   i.addEventListener("change", commit);
   i.addEventListener("blur", commit);
